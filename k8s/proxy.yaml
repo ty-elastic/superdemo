@@ -48,12 +48,16 @@ data:
         default_type  application/octet-stream;
 
         log_format main '$client_real_ip - $remote_user [$time_local] '
-                        '"$request" $status $body_bytes_sent $upstream_response_time '
-                        '"$http_referer" "$http_user_agent"';
+                        '"$request" $status $body_bytes_sent '
+                        '"$http_referer" "$http_user_agent" '
+                        'rt="$request_time" uct="$upstream_connect_time" '
+                        'uht="$upstream_header_time" urt="$upstream_response_time"';
 
         log_format otel '$client_real_ip - $remote_user [$time_local] '
-                        '"$request" $status $body_bytes_sent $upstream_response_time '
+                        '"$request" $status $body_bytes_sent '
                         '"$http_referer" "$http_user_agent" '
+                        'rt="$request_time" uct="$upstream_connect_time" '
+                        'uht="$upstream_header_time" urt="$upstream_response_time" '
                         '00-$otel_trace_id-$otel_span_id-$trace_flags';
 
         access_log  /var/log/nginx/access.log  main;
@@ -286,14 +290,14 @@ spec:
         io.opentelemetry.discovery.metrics.80/config: |
           endpoint: "http://`endpoint`/nginx_status"
         io.opentelemetry.discovery.logs/enabled: "true"
-        # io.opentelemetry.discovery.logs/config: |
-        #   operators:
-        #     - id: container-parser # Extract container's metadata
-        #       type: container
-        #     - id: es_index
-        #       type: add
-        #       field: attributes["elasticsearch.index"]
-        #       value: logs.otel
+        io.opentelemetry.discovery.logs/config: |
+          operators:
+            - id: container-parser # Extract container's metadata
+              type: container
+            - type: add
+              id: dataset
+              field: attributes["data_stream.dataset"]
+              value: "nginx.access"
     spec:
       containers:
         - image: nginx:1.28-otel

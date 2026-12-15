@@ -19,7 +19,7 @@ metadata:
   labels:
     service: ramen
   name: ramen-config-yaml
-  namespace: default
+  namespace: utils
 ---
 apiVersion: v1
 data:
@@ -85,32 +85,56 @@ metadata:
   labels:
     service: ramen
   name: ramen-config-json
-  namespace: default
+  namespace: utils
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: ramen-role
+rules:
+- apiGroups: ["apps"]
+  resources: ["pods", "deployments"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete", "deletecollection"]
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: kubectl-pod-sa
-  namespace: default
+  name: ramen-account
+  namespace: utils
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
+kind: RoleBinding
 metadata:
-  name: kubectl-pod-admin-binding
+  name: ramen-binding
+  namespace: trading-na
 subjects:
   - kind: ServiceAccount
-    name: kubectl-pod-sa
-    namespace: default
+    name: ramen-account
+    namespace: utils
 roleRef:
   kind: ClusterRole
-  name: cluster-admin # Use a more restrictive role in production
+  name: ramen-role
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ramen-binding
+  namespace: trading-emea
+subjects:
+  - kind: ServiceAccount
+    name: ramen-account
+    namespace: utils
+roleRef:
+  kind: ClusterRole
+  name: ramen-role
   apiGroup: rbac.authorization.k8s.io
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ramen
-  namespace: default
+  namespace: utils
   labels:
     service: ramen
 spec:
@@ -125,7 +149,7 @@ spec:
       annotations:
         io.opentelemetry.discovery.logs/enabled: "true"
     spec:
-      serviceAccountName: kubectl-pod-sa # Binds the RBAC permissions
+      serviceAccountName: ramen-account
       containers:
         - image: us-central1-docker.pkg.dev/elastic-sa/tbekiares/ramen:$COURSE
           imagePullPolicy: Always
@@ -155,7 +179,7 @@ metadata:
   labels:
     service: ramen
   name: ramen
-  namespace: default
+  namespace: utils
 spec:
   ports:
     - name: ramen
@@ -171,7 +195,7 @@ apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: ramen-route
-  namespace: default
+  namespace: utils
 spec:
   entryPoints:
     - ramen

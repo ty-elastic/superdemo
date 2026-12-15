@@ -288,7 +288,8 @@ if [ "$prereq" == "true" ]; then
         --from-literal=elastic_fleet_endpoint="$elasticsearch_fleet_endpoint" \
         --from-literal=elastic_kibana_endpoint="$elasticsearch_kibana_endpoint" \
         --from-literal=elastic_fleet_opamp_api_key="$OPAMP_API_KEY" \
-        --from-literal=elastic_api_key="$elasticsearch_api_key"
+        --from-literal=elastic_api_key="$elasticsearch_api_key" \
+        --from-literal=access_password="$access_password"
 
     export COURSE=$COURSE
     envsubst '$COURSE' < utils/sourcerer/setup.yaml | kubectl apply -f -
@@ -326,7 +327,8 @@ for current_region in "${regions[@]}"; do
             --from-literal=elastic_endpoint="$elasticsearch_es_endpoint" \
             --from-literal=elastic_fleet_endpoint="$elasticsearch_fleet_endpoint" \
             --from-literal=elastic_fleet_opamp_api_key="$OPAMP_API_KEY" \
-            --from-literal=elastic_api_key="$elasticsearch_api_key"
+            --from-literal=elastic_api_key="$elasticsearch_api_key" \
+            --from-literal=access_password="$access_password"
 
         if [ "$service" != "none" ]; then
             for file in k8s/*.yaml; do

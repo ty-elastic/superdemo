@@ -29,13 +29,7 @@ variable "deployment_name" {
 variable "machine_type" {
   description = "Machine type for cluster nodes"
   type        = string
-  default     = "n2-standard-16"
-}
-
-variable "node_count" {
-  description = "Number of nodes in the node pool"
-  type        = number
-  default     = 1
+  default     = "e2-standard-16"
 }
 
 variable "disk_type" {
@@ -53,10 +47,10 @@ variable "disk_size_gb" {
 variable "labels" {
   description = "Labels applied to the cluster and its nodes"
   type = map(object({
-    division = string
-    org = string
-    team = string
-    project = string
+    division   = string
+    org        = string
+    team       = string
+    project    = string
     keep-until = optional(string, null)
   }))
 }
@@ -92,69 +86,81 @@ variable "job_timeout" {
 }
 
 variable "es_cloud_apikey" {
-  type = string
-  default     = ""
+  type    = string
+  default = ""
 }
 
 variable "es_cloud_url" {
-  type = string
+  type    = string
   default = "https://api.elastic-cloud.com"
 }
 
 variable "project_guid" {
-  type = string
-  default     = ""
+  type    = string
+  default = ""
 }
 
 variable "es_cluster_hosted_version" {
-  type = string
+  type    = string
   default = "9.5.1"
 }
 
 variable "es_cluster_type" {
-  type = string
+  type    = string
   default = "serverless"
 }
 
 variable "elasticsearch_url" {
   description = "Elasticsearch URL for the o11y e2e serverless project, passed to the install container as ELASTICSEARCH_URL"
   type        = string
-  default = ""
+  default     = ""
 }
 
 variable "elasticsearch_apikey" {
   description = "Elasticsearch API key for the o11y e2e serverless project, passed to the install container as ELASTICSEARCH_APIKEY"
   type        = string
   sensitive   = true
-  default = ""
+  default     = ""
 }
 
 variable "elasticsearch_username" {
-  type        = string
-  sensitive   = true
-  default = ""
+  type      = string
+  sensitive = true
+  default   = ""
 }
 
 variable "elasticsearch_password" {
-  type        = string
-  sensitive   = true
-  default = ""
+  type      = string
+  sensitive = true
+  default   = ""
 }
 
 variable "fleet_url" {
   description = "Fleet Server URL for the o11y e2e serverless project, passed to the install container as FLEET_URL"
   type        = string
-  default = ""
+  default     = ""
 }
 
 variable "kibana_url" {
   description = "Kibana URL for the o11y e2e serverless project, passed to the install container as KIBANA_URL"
   type        = string
-  default = ""
+  default     = ""
 }
 
 variable "ingest_url" {
   description = "Ingest URL for the o11y e2e serverless project, passed to the install container as INGEST_URL"
   type        = string
-  default = ""
+  default     = ""
+}
+
+variable "kyverno_version" {
+  description = "Kyverno Helm chart version. Pinned: policies use policies.kyverno.io/v1 MutatingPolicy (chart 3.9.x = Kyverno 1.19)."
+  type        = string
+  default     = "3.9.2"
+}
+
+variable "chaos_mesh_version" {
+  description = "Chaos Mesh Helm chart version (null installs the latest)"
+  type        = string
+  default     = null
 }
