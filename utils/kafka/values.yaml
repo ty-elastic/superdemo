@@ -41,8 +41,8 @@ spec:
                 - consumers
             io.opentelemetry.discovery.logs/enabled: "true"
 
-    version: 4.2.0
-    metadataVersion: 4.2-IV1
+    version: 4.4.0
+    metadataVersion: 4.4-IV1
     listeners:
       - name: plain
         port: 9092

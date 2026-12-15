@@ -847,7 +847,7 @@ collectors:
           tls:
             insecure: true        
         otlp_grpc/ingest_logs:
-          endpoint: ${env:ELASTIC_OTLP_ENDPOINT}/inputs/otlp/cluster/v1/logs
+          endpoint: ${env:ELASTIC_OTLP_ENDPOINT}
           headers:
             Authorization: ApiKey ${env:ELASTIC_API_KEY}
           sending_queue:
