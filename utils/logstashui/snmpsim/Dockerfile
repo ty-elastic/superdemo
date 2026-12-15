@@ -10,6 +10,7 @@ WORKDIR /python-docker/snmpsim
 
 RUN pip install uv
 RUN pip install pysmi
+RUN pip install cryptography
 
 RUN pip install .
 
@@ -27,4 +28,4 @@ ENV PYTHONUNBUFFERED=1
 
 EXPOSE 161/udp
 
-ENTRYPOINT [ "snmpsim-command-responder", "--agent-udpv4-endpoint=0.0.0.0:161", "--process-user=snmpsim", "--process-group=nogroup", "--data-dir=/python-docker/snmpsim/data", "--cache-dir=/python-docker/snmpsim/cache"]
+ENTRYPOINT [ "snmpsim-command-responder", "--v3-priv-proto=NONE", "--agent-udpv4-endpoint=0.0.0.0:161", "--process-user=snmpsim", "--process-group=nogroup", "--data-dir=/python-docker/snmpsim/data", "--cache-dir=/python-docker/snmpsim/cache"]

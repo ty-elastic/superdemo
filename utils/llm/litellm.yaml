@@ -53,12 +53,7 @@ spec:
         image: postgres:16-alpine
         ports:
           - containerPort: 5432
-        env:
-          - name: ACCESS_PASSWORD
-            valueFrom:
-              secretKeyRef:
-                name: elastic-secret-otel
-                key: access_password        
+        env:     
           - name: POSTGRES_DB
             value: "litellm"
           - name: POSTGRES_PASSWORD
@@ -70,7 +65,7 @@ spec:
         ports:
           - containerPort: 8090
       - name: litellm
-        image: ghcr.io/berriai/litellm:v1.106.2
+        image: litellm/litellm:latest
         imagePullPolicy: Always
         args:
           - "--config"
@@ -82,6 +77,11 @@ spec:
           mountPath: /app/proxy_server_config.yaml
           subPath: config.yaml
         env:
+          - name: ACCESS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: elastic-secret-otel
+                key: access_password
           - name: DATABASE_URL
             value: "postgresql://$POSTGRESQL_USER:$POSTGRESQL_PASSWORD@127.0.0.1:5432/litellm"
           - name: LITELLM_OTEL_V2
