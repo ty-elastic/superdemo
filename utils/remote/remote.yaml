@@ -10,7 +10,7 @@ kind: ClusterRole
 metadata:
   name: remote-role
 rules:
-- apiGroups: ["apps"]
+- apiGroups: [""]
   resources: ["pods", "deployments"]
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete", "deletecollection"]
 ---
@@ -106,7 +106,6 @@ metadata:
 spec:
   entryPoints:
     - remote
-  tls: {  }
   routes:
     - kind: Rule
       match: PathPrefix(`/`)

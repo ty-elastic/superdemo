@@ -92,7 +92,7 @@ kind: ClusterRole
 metadata:
   name: ramen-role
 rules:
-- apiGroups: ["apps"]
+- apiGroups: [""]
   resources: ["pods", "deployments"]
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete", "deletecollection"]
 ---

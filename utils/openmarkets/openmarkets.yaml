@@ -59,7 +59,6 @@ metadata:
 spec:
   entryPoints:
     - openmarkets
-  tls: {  }
   routes:
     - kind: Rule
       match: PathPrefix(`/`)

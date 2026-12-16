@@ -81,7 +81,6 @@ metadata:
 spec:
   entryPoints:
     - mattermost
-  tls: {  }
   routes:
     - kind: Rule
       match: PathPrefix(`/_login`)
