@@ -60,6 +60,7 @@ elasticsearch_api_key="na"
 elasticsearch_otlp_endpoint="na"
 elasticsearch_fleet_endpoint="na"
 working_dir="$PWD"
+litellm_master_key="sk-$(openssl rand -hex 24)"
 
 proxy_port=8081
 
@@ -289,7 +290,7 @@ if [ "$prereq" == "true" ]; then
         --from-literal=elastic_kibana_endpoint="$elasticsearch_kibana_endpoint" \
         --from-literal=elastic_fleet_opamp_api_key="$OPAMP_API_KEY" \
         --from-literal=elastic_api_key="$elasticsearch_api_key" \
-        --from-literal=access_password="$access_password"
+        --from-literal=litellm_master_key="$litellm_master_key"
 
     export COURSE=$COURSE
     envsubst '$COURSE' < utils/sourcerer/setup.yaml | kubectl apply -f -
@@ -328,7 +329,7 @@ for current_region in "${regions[@]}"; do
             --from-literal=elastic_fleet_endpoint="$elasticsearch_fleet_endpoint" \
             --from-literal=elastic_fleet_opamp_api_key="$OPAMP_API_KEY" \
             --from-literal=elastic_api_key="$elasticsearch_api_key" \
-            --from-literal=access_password="$access_password"
+            --from-literal=litellm_master_key="$litellm_master_key"
 
         if [ "$service" != "none" ]; then
             for file in k8s/*.yaml; do

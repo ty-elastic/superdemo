@@ -35,7 +35,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: elastic-secret-otel
-                  key: access_password
+                  key: litellm_master_key
             - name: OPENAI_BASE_URL
               value: "http://litellm-service.infra.svc.cluster.local:4000/v1"
             - name: OTEL_RESOURCE_ATTRIBUTES
