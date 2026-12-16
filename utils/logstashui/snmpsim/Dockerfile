@@ -28,4 +28,4 @@ ENV PYTHONUNBUFFERED=1
 
 EXPOSE 161/udp
 
-ENTRYPOINT [ "snmpsim-command-responder", "--v3-priv-proto=NONE", "--agent-udpv4-endpoint=0.0.0.0:161", "--process-user=snmpsim", "--process-group=nogroup", "--data-dir=/python-docker/snmpsim/data", "--cache-dir=/python-docker/snmpsim/cache"]
+ENTRYPOINT [ "snmpsim-command-responder", "--agent-udpv4-endpoint=0.0.0.0:161", "--process-user=snmpsim", "--process-group=nogroup", "--data-dir=/python-docker/snmpsim/data", "--cache-dir=/python-docker/snmpsim/cache"]
