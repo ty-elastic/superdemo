@@ -14,16 +14,16 @@ fi
 
 # services
 if [[ -n "$K3S" ]]; then
-    ./build.sh -9 $K3S -o serverless -t $FLEET_URL -c $COURSE -d true -n false -b false -s all -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL
+    ./build.sh -9 $K3S -o serverless -t $FLEET_URL -c $COURSE -d true -n false -b false -s all -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL -8 $ACCESS_PASSWORD
 else
-    ./build.sh -o serverless -t $FLEET_URL -c $COURSE -d true -n false -b false -s all -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL
+    ./build.sh -o serverless -t $FLEET_URL -c $COURSE -d true -n false -b false -s all -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL -8 $ACCESS_PASSWORD
 fi
 
 # synthetics, profiling
-./build.sh -o false -t $FLEET_URL -c $COURSE -d false -b false -s none -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL -p true -m true
+./build.sh -o false -t $FLEET_URL -c $COURSE -d false -b false -s none -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL -p true -m true -8 $ACCESS_PASSWORD
 
 # ramen
-./build.sh -o false -c $COURSE -d false -b false -s none -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL -2 true
+./build.sh -o false -c $COURSE -d false -b false -s none -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL -2 true -8 $ACCESS_PASSWORD
 
 # assets
 if [[ -n "$WINDOWS_HOST_IP" ]]; then
@@ -34,9 +34,9 @@ fi
 
 
 # grafana
-./build.sh -o false -c $COURSE -d false -b false -s none -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL -g true
+./build.sh -o false -c $COURSE -d false -b false -s none -j $ELASTICSEARCH_URL -h $KIBANA_URL -i $ELASTICSEARCH_APIKEY -k $INGEST_URL -g true -8 $ACCESS_PASSWORD
 
 # windows
 if [[ -n "$WINDOWS_HOST_IP" ]]; then
-    ./build.sh -c $COURSE -3 true -4 $WINDOWS_HOST_IP -5 $WINDOWS_HOST_USERNAME -6 $WINDOWS_HOST_PASSWORD
+    ./build.sh -c $COURSE -3 true -4 $WINDOWS_HOST_IP -5 $WINDOWS_HOST_USERNAME -6 $WINDOWS_HOST_PASSWORD -8 $ACCESS_PASSWORD
 fi
