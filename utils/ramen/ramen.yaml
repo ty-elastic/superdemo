@@ -199,6 +199,7 @@ metadata:
 spec:
   entryPoints:
     - ramen
+  tls: {  }
   routes:
     - kind: Rule
       match: PathPrefix(`/`)

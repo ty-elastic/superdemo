@@ -7,6 +7,7 @@ metadata:
 spec:
   entryPoints:
     - wiki
+  tls: {  }
   routes:
     - kind: Rule
       match: PathPrefix(`/`)

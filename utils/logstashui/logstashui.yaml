@@ -201,6 +201,7 @@ metadata:
 spec:
   entryPoints:
     - logstashui
+  tls: {  }
   routes:
     - kind: Rule
       match: PathPrefix(`/`)

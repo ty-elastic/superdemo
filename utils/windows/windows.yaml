@@ -99,6 +99,7 @@ metadata:
 spec:
   entryPoints:
     - windows
+  tls: {  }
   routes:
     - kind: Rule
       match: PathPrefix(`/guacamole`)

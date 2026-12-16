@@ -162,6 +162,7 @@ metadata:
 spec:
   entryPoints:
     - grafana
+  tls: {  }
   routes:
     - kind: Rule
       match: PathPrefix(`/`)
