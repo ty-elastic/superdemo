@@ -60,7 +60,7 @@ elasticsearch_api_key="na"
 elasticsearch_otlp_endpoint="na"
 elasticsearch_fleet_endpoint="na"
 working_dir="$PWD"
-litellm_master_key="sk-$(openssl rand -hex 24)"
+
 
 proxy_port=8081
 
@@ -142,6 +142,8 @@ export POSTGRESQL_PORT=5432
 export POSTGRESQL_USER=postgres
 export POSTGRESQL_PASSWORD=postgres
 export POSTGRESQL_DBNAME=postgres
+
+export litellm_master_key="sk-$access_password"
 
 # Save the original IFS to restore it later
 OIFS="$IFS"
