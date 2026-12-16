@@ -81,6 +81,7 @@ metadata:
 spec:
   entryPoints:
     - mattermost
+  tls: {  }
   routes:
     - kind: Rule
       match: PathPrefix(`/_login`)
@@ -93,13 +94,6 @@ spec:
           namespace: traefik
 
     - kind: Rule
-      match: PathPrefix(`/_hooks`)
-      priority: 100  # Force this to take precedence if needed
-      services:
-        - name: mattermost
-          port: 8066
-
-    - kind: Rule
       match: PathPrefix(`/`)
       priority: 10  # Force this to take precedence if needed
       services:
@@ -108,3 +102,19 @@ spec:
       middlewares:
         - name: basic-auth-middleware
           namespace: traefik
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: mattermost-route2
+  namespace: infra
+spec:
+  entryPoints:
+    - mattermost
+  routes:
+    - kind: Rule
+      match: PathPrefix(`/_hooks`)
+      priority: 100  # Force this to take precedence if needed
+      services:
+        - name: mattermost
+          port: 8066
