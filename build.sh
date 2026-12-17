@@ -497,7 +497,7 @@ if [ "$assets" = "true" ]; then
     
     echo $windows_host_ip
     echo $iis_endpoint
-    echo "ap=$access_password"
+    #echo "ap=$access_password"
     export openmarkets_auth=$(printf "admin:$access_password" | base64)
     echo "openmarkets_auth=$openmarkets_auth"
 
