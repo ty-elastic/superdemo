@@ -443,6 +443,7 @@ resource "kubernetes_job_v1" "install" {
     google_container_node_pool.pools,
     time_sleep.kyverno_policies_ready,
     google_compute_instance.windows_server,
+    terraform_data.scrub_windows_credentials,
     google_compute_firewall.windows_ingress_from_pods,
     google_compute_firewall.windows_egress_internet
   ]
@@ -488,13 +489,45 @@ resource "google_compute_instance" "windows_server" {
   }
 
   metadata = {
-    windows-startup-script-ps1 = local.windows_startup_auth
+    sysprep-specialize-script-ps1 = local.windows_startup_auth
   }
 
   labels = local.labels.gcp_labels
 
   timeouts {
     create = var.job_timeout
+  }
+
+  # The scrub below removes this key out-of-band; don't let Terraform restore it.
+  lifecycle {
+    ignore_changes = [metadata]
+  }
+}
+
+# Remove the sysprep script (contains the admin credentials) from instance
+# metadata once the guest agent reports setup finished.
+resource "terraform_data" "scrub_windows_credentials" {
+  triggers_replace = [google_compute_instance.windows_server.instance_id]
+
+  provisioner "local-exec" {
+    interpreter = ["/bin/bash", "-c"]
+    command     = <<-EOT
+      set -euo pipefail
+      for i in $(seq 1 60); do
+        if gcloud compute instances get-serial-port-output "$INSTANCE" --zone "$ZONE" --project "$PROJECT" 2>/dev/null | grep -q "Instance setup finished"; then
+          gcloud compute instances remove-metadata "$INSTANCE" --zone "$ZONE" --project "$PROJECT" --keys=sysprep-specialize-script-ps1
+          exit 0
+        fi
+        sleep 10
+      done
+      echo "Timed out waiting for Windows setup to finish; metadata NOT removed" >&2
+      exit 1
+    EOT
+    environment = {
+      INSTANCE = google_compute_instance.windows_server.name
+      ZONE     = var.zone
+      PROJECT  = var.project
+    }
   }
 }
 
