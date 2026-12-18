@@ -16,11 +16,11 @@ steps:
     path: /api/cases/configure
     body:
       closure_type: close-by-user
-      connector:
-        fields:
-        id: snowem
-        name: snowem
-        type: .servicenow
+      # connector:
+      #   fields:
+      #   id: snowem
+      #   name: snowem
+      #   type: .servicenow
       owner: observability
   on-failure:
     continue: true

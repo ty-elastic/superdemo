@@ -72,7 +72,7 @@ steps:
               access_mode: "public"
       - name: create_new_case
         type: cases.createCase
-        connector-id: snowem
+        #connector-id: snowem
         with:
           title: '{{ steps.correlate.output.structured_output.title }}'
           description: '{{ steps.correlate.output.structured_output.trigger }}'
