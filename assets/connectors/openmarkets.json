@@ -5,7 +5,7 @@
   },
   "secrets": {
     "secretHeaders": {
-      "Authorization": "$SERVER_AUTH"
+      "Authorization": "Basic $BASIC_AUTH"
     }
   },
   "connector_type_id": ".mcp"
